@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>ZannieX Sensi</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+margin:0;
+min-height:100vh;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:15px;
+color:white;
+}
+
+.card{
+width:100%;
+max-width:420px;
+background:#090909;
+padding:20px;
+border-radius:25px;
+border:2px solid #00ffff;
+box-shadow:0 0 25px #00ffff;
+}
+
+.logo{
+text-align:center;
+font-size:28px;
+color:#00ffff;
+}
+
+.apple{
+font-size:45px;
+}
+
+h3{
+text-align:center;
+color:#ff00ff;
+}
+
+input,select,button{
+width:100%;
+padding:13px;
+margin:8px 0;
+border-radius:12px;
+border:none;
+}
+
+input,select{
+background:#151515;
+color:white;
+border:1px solid #ff00ff;
+}
+
+button{
+background:linear-gradient(90deg,#00ffff,#ff00ff);
+font-weight:bold;
+}
+
+.result{
+display:none;
+margin-top:15px;
+padding:15px;
+border-radius:15px;
+border:1px solid #00ff88;
+}
+
+.value{
+color:#00ff88;
+font-size:20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+
+<div class="logo">
+<span class="apple"></span>
+<br>
+ZannieX Sensi
+</div>
+
+
+<h3>AIM RED GENERATOR</h3>
+
+
+<input id="device" placeholder="Device Name">
+
+<input id="ram" type="number" placeholder="RAM GB">
+
+
+<select id="dpi">
+
+<option value="on">DPI Activated</option>
+
+<option value="off">No DPI</option>
+
+</select>
+
+
+<button onclick="generate()">
+GENERATE SENSI
+</button>
+
+
+
+<div class="result" id="result">
+
+<h3 id="tier"></h3>
+
+<p>Device:
+<b id="name"></b>
+</p>
+
+
+<p>General:
+<span class="value" id="general"></span>
+</p>
+
+
+<p>Red Dot:
+<span class="value" id="red"></span>
+</p>
+
+
+<p>2x Scope:
+<span class="value" id="two"></span>
+</p>
+
+
+<p>4x Scope:
+<span class="value" id="four"></span>
+</p>
+
+
+<p>Sniper:
+<span class="value" id="sniper"></span>
+</p>
+
+
+<p>Free Look:
+<span class="value" id="free"></span>
+</p>
+
+
+<p>DPI:
+<span class="value" id="dpival"></span>
+</p>
+
+
+<button onclick="copyProfile()">
+COPY PROFILE
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+function rand(min,max){
+
+return Math.floor(Math.random()*(max-min+1))+min;
+
+}
+
+
+
+function generate(){
+
+
+let deviceInput =
+document.getElementById("device").value;
+
+
+let device =
+deviceInput.toLowerCase();
+
+
+let ram =
+Number(document.getElementById("ram").value);
+
+
+
+let score=70;
+
+
+
+if(device.includes("iphone")){
+
+score=95;
+
+}
+
+else if(device.includes("samsung")){
+
+score=90;
+
+}
+
+else if(device.includes("redmi") || device.includes("xiaomi")){
+
+score=85;
+
+}
+
+else if(device.includes("tecno") || device.includes("infinix")){
+
+score=80;
+
+}
+
+
+
+if(ram<=2){
+
+score-=20;
+
+}
+else if(ram<=3){
+
+score-=10;
+
+}
+else if(ram>=8){
+
+score+=10;
+
+}
+
+
+
+if(score>100) score=100;
+
+if(score<50) score=50;
+
+
+
+let general = rand(score+80,200);
+
+let red = rand(general-5,general);
+
+let two = rand(general-20,general-10);
+
+let four = rand(general-40,general-25);
+
+let sniper = rand(general-60,general-40);
+
+
+
+if(two<100) two=100;
+
+if(four<100) four=100;
+
+if(sniper<100) sniper=100;
+
+
+
+let dpiMode =
+document.getElementById("dpi").value;
+
+
+let dpiText;
+
+
+
+if(device.includes("iphone")){
+
+dpiText="Not Needed (iOS)";
+
+}
+else if(dpiMode=="on"){
+
+dpiText=rand(450,650);
+
+}
+else{
+
+dpiText="Default Android";
+
+}
+
+
+
+let tier;
+
+
+if(score>=90){
+
+tier="🔥 Ultra Gaming";
+
+}
+else if(score>=75){
+
+tier="⚡ High Performance";
+
+}
+else if(score>=60){
+
+tier="🎮 Gaming Ready";
+
+}
+else{
+
+tier="📱 Low End";
+
+}
+
+
+
+document.getElementById("name").innerText=deviceInput;
+
+document.getElementById("tier").innerText=tier;
+
+document.getElementById("general").innerText=general;
+
+document.getElementById("red").innerText=red;
+
+document.getElementById("two").innerText=two;
+
+document.getElementById("four").innerText=four;
+
+document.getElementById("sniper").innerText=sniper;
+
+document.getElementById("free").innerText=rand(180,200);
+
+document.getElementById("dpival").innerText=dpiText;
+
+
+document.getElementById("result").style.display="block";
+
+
+}
+
+
+
+function copyProfile(){
+
+
+let text = 
+"ZannieX Sensi\n\n"+
+"General: "+document.getElementById("general").innerText+
+"\nRed Dot: "+document.getElementById("red").innerText+
+"\n2x: "+document.getElementById("two").innerText+
+"\n4x: "+document.getElementById("four").innerText+
+"\nSniper: "+document.getElementById("sniper").innerText+
+"\nDPI: "+document.getElementById("dpival").innerText;
+
+
+navigator.clipboard.writeText(text);
+
+alert("Copied!");
+
+}
+
+
+</script>
+
+
+</body>
+</html>
